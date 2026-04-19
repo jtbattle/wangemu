@@ -252,6 +252,7 @@ host::terminate()
     if (config) {
         saveConfigFileLocations();
     }
+    wxConfigBase::Set(nullptr);
     config    = nullptr;
     stopwatch = nullptr;
 
