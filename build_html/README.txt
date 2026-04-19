@@ -1,4 +1,4 @@
-Execute the build_html.bat file to build the ../html and ../html_osx dirs
-from the templates in the src directory.
+Execute the build_html.bat or build_html.sh to build the ../html and
+../html_osx dirs from the templates in the src directory.
 
-Run "build_html.bat --all" to force regeneration of all files.
+You will need Perl Template package to be installed.
