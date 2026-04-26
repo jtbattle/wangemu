@@ -41,8 +41,10 @@ debug: wangemu tags
 opt: OPTFLAGS := -O2
 opt: wangemu tags
 
+CC          := `wx-config --cc`
+CFLAGS      := `wx-config --cflags`
 CXX         := `wx-config --cxx`
-CXXFLAGS    := `wx-config --cxxflags` -fno-common
+CXXFLAGS    := `wx-config --cxxflags` -fno-common -std=c++14
 CXXWARNINGS := -Wall -Wextra -Wshadow -Wformat -Wundef -Wstrict-aliasing=1 \
                -Wno-deprecated-declarations \
                -Wno-ctor-dtor-privacy -Woverloaded-virtual 
@@ -59,7 +61,7 @@ src/%.d: src/%.cpp
 	$(CXX) $(CXXFLAGS) -MM -MT '$(patsubst src/%.cpp,obj/%.o,$<)' $< -MF $@
 
 src/%.d: src/%.c
-	$(CXX) $(CXXFLAGS) -MM -MT '$(patsubst src/%.c,obj/%.o,$<)' $< -MF $@
+	$(CC) $(CFLAGS) -MM -MT '$(patsubst src/%.c,obj/%.o,$<)' $< -MF $@
 
 src/%.d: src/%.mm
 	$(CXX) $(CXXFLAGS) -MM -MT '$(patsubst src/%.mm,obj/%.o,$<)' $< -MF $@

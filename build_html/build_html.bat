@@ -1,6 +1,5 @@
 ECHO OFF
 REM build the wang2200.org website via the Template Toolkit templating system.
-REM run "build_html --all" to force regeneration of everything
 
 echo -------- creating pc help files --------
 
